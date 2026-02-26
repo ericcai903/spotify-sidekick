@@ -1,6 +1,10 @@
 # 🎵 Spotify Sidekick
 
-Your personal Spotify stats dashboard — deeper than Wrapped, available any time.
+Spotify Sidekick is a personal music stats dashboard that goes beyond what 
+Spotify Wrapped gives you. See your top tracks and artists across any time 
+period, find out which artists you're truly obsessed with using loyalty scores, 
+and get a one-of-a-kind AI-generated music personality based on your actual 
+listening data — available any time, not just once a year.
 
 Built with Python, Streamlit, the Spotify Web API, and Claude AI.
 
