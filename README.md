@@ -2,16 +2,17 @@
 
 Your personal Spotify stats dashboard — deeper than Wrapped, available any time.
 
-Built with Python, Streamlit, and the Spotify Web API.
+Built with Python, Streamlit, the Spotify Web API, and Claude AI.
 
 ---
 
 ## Features
 
 - 🎵 **Top Tracks** — your most played songs over the last 4 weeks, 6 months, or all time
-- 🎤 **Top Artists** — your most listened to artists with genre breakdown
-- 🎧 **Recently Played** — your last 50 tracks with listening activity by hour of day
-- 📊 **Taste Profile** — radar chart showing your music's danceability, energy, happiness, acousticness, and more
+- 🎤 **Top Artists** — artist card grid with photos, rank, and genres
+- 🎧 **Recently Played** — your last 50 tracks with listening activity by hour of day (Sydney time)
+- 🧠 **Music Personality** — Claude AI generates a unique personality type based on your actual listening data
+- 💚 **Artist Loyalty Scores** — see which artists dominate your top 50 tracks and by how much
 
 ---
 
@@ -39,14 +40,19 @@ pip install -r requirements.txt
 
 Go to [developer.spotify.com](https://developer.spotify.com), create an app, and set the redirect URI to `http://127.0.0.1:8888/callback`.
 
-Then create a `.env` file in the project root:
+### 5. Set up Anthropic credentials
+
+Go to [console.anthropic.com](https://console.anthropic.com), create an account, and generate an API key.
+
+### 6. Create a `.env` file in the project root
 ```
 SPOTIPY_CLIENT_ID=your_client_id_here
 SPOTIPY_CLIENT_SECRET=your_client_secret_here
 SPOTIPY_REDIRECT_URI=http://127.0.0.1:8888/callback
+ANTHROPIC_API_KEY=your_anthropic_key_here
 ```
 
-### 5. Run the app
+### 7. Run the app
 ```bash
 streamlit run app.py
 ```
@@ -55,12 +61,22 @@ A browser tab will open asking you to log in with Spotify. After that your dashb
 
 ---
 
-## Project Structure
+## How It Works
 
+**Top Tracks & Artists** are fetched directly from the Spotify Web API and ranked by your personal listening history — not by global popularity.
+
+**Music Personality** sends your top artists, tracks, genres, and peak listening hour to Claude AI which generates a custom personality title, description, superpower, weakness, and spirit artist based on your real data.
+
+**Artist Loyalty Score** calculates what percentage of your top 50 tracks belong to each artist, showing which artists you truly listen to the most.
+
+---
+
+## Project Structure
 ```
 spotify-sidekick/
 ├── app.py           # Streamlit dashboard
 ├── spotify.py       # Spotify API helper functions
+├── personality.py   # Claude AI personality & loyalty score logic
 ├── requirements.txt
 ├── .env             # Your credentials (never commit this!)
 └── README.md
@@ -75,9 +91,10 @@ spotify-sidekick/
 - `plotly` — interactive charts
 - `pandas` — data manipulation
 - `python-dotenv` — loads .env credentials
+- `anthropic` — Claude AI API
 
 ---
 
 ## Disclaimer
 
-This project is not affiliated with or endorsed by Spotify.
+This project is not affiliated with or endorsed by Spotify or Anthropic.
