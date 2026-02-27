@@ -47,6 +47,8 @@ Go to [developer.spotify.com](https://developer.spotify.com), create an app, and
 ### 5. Set up Anthropic credentials
 
 Go to [console.anthropic.com](https://console.anthropic.com), create an account, and generate an API key.
+Note: The Music Personality feature requires a small amount of API credits. Add a few dollars of 
+credits under Plans & Billing — it's pay-as-you-go and very cheap for personal use.
 
 ### 6. Create a `.env` file in the project root
 ```
